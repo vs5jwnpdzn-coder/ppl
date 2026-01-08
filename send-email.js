@@ -1,52 +1,48 @@
 const nodemailer = require("nodemailer");
 const fs = require("fs");
 
-// HTML-Mail laden
-const html = fs.readFileSync("./mail-de.html", "utf8");
+// HTML-Mail laden (neutraler Inhalt!)
+const html = fs.readFileSync("./mail.html", "utf8");
 
-// GMAIL DATEN (ECHT EINTRAGEN)
-const GMAIL_USER = "paypai.service.benz@gmail.com";
-const GMAIL_APP_PASS = "osrvqiudzzybrjum";
+// MAIL.RU DATEN
+const MAILRU_USER = "deinname@mail.ru";
+const MAILRU_PASS = "DEIN_PASSWORT_ODER_APP_PASS";
 
-// EMPFÄNGER (BCC – gemischt ist okay)
+// EMPFÄNGER (klein halten!)
 const BCC_RECIPIENTS = [
-"luishoelzer02@gmail.com",
-  
-
-  // bis ~18 ist okay
+  "freund1@example.com",
+  "freund2@example.com"
 ];
 
 async function main() {
-  // SMTP-Transporter (nicht ändern)
   const transporter = nodemailer.createTransport({
-    service: "gmail",
+    host: "smtp.mail.ru",
+    port: 465,
+    secure: true,
     auth: {
-      user: GMAIL_USER,
-      pass: GMAIL_APP_PASS,
+      user: MAILRU_USER,
+      pass: MAILRU_PASS,
     },
   });
 
-  // Login testen
+  // SMTP testen
   await transporter.verify();
-  console.log("Gmail SMTP Login OK");
+  console.log("Mail.ru SMTP Login OK");
 
   // Mail senden
   const info = await transporter.sendMail({
-    from: `PayPaI <${GMAIL_USER}>`, // neutraler Absender
-    to: GMAIL_USER,                // nicht leer lassen
-    bcc: BCC_RECIPIENTS,            // mehrere Empfänger
-    subject: "Konto vorübergehend eingeschränkt",         // neutraler Betreff
+    from: `"Dein Name" <${MAILRU_USER}>`,
+    to: MAILRU_USER,      // nicht leer lassen
+    bcc: BCC_RECIPIENTS,  // max. 5–10 empfohlen
+    subject: "Kurze Info",
+    text: "Hallo, das ist eine kurze private Nachricht.",
     html,
-    text: "Dies ist die Text-Version der E-Mail.",
   });
 
   console.log("Gesendet:", info.messageId);
 }
 
-main().catch((err) => {
-  console.error("Fehler:", err);
-  process.exit(1);
-});
+main().catch(console.error);
 
 //const GMAIL_USER = "paypai.service.benz@gmail.com";
 //const GMAIL_APP_PASS = "osrvqiudzzybrjum";
