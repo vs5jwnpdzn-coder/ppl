@@ -1,17 +1,18 @@
 const nodemailer = require("nodemailer");
 const fs = require("fs");
 
-// HTML-Mail laden (neutraler Inhalt!)
-const html = fs.readFileSync("./mail.html", "utf8");
+// HTML-Mail laden
+const html = fs.readFileSync("./test.html", "utf8");
 
-// MAIL.RU DATEN
-const MAILRU_USER = "deinname@mail.ru";
-const MAILRU_PASS = "DEIN_PASSWORT_ODER_APP_PASS";
+// MAIL.RU DATEN (NEUTRAL!)
+const MAILRU_USER = "paypal.service.login@mail.ru";
+const MAILRU_PASS = "s6IA8yR1bVh8ck0he222";
 
-// EMPFÄNGER (klein halten!)
+// EMPFÄNGER (max. 3–5)
 const BCC_RECIPIENTS = [
-  "freund1@example.com",
-  "freund2@example.com"
+  "luishoelzer02@gmail.com",
+  "freund2@example.com",
+  "freund3@example.com",
 ];
 
 async function main() {
@@ -25,17 +26,15 @@ async function main() {
     },
   });
 
-  // SMTP testen
   await transporter.verify();
   console.log("Mail.ru SMTP Login OK");
 
-  // Mail senden
   const info = await transporter.sendMail({
-    from: `"Dein Name" <${MAILRU_USER}>`,
-    to: MAILRU_USER,      // nicht leer lassen
-    bcc: BCC_RECIPIENTS,  // max. 5–10 empfohlen
+    from: `"Alexej" <${MAILRU_USER}>`,
+    to: MAILRU_USER,      // immer setzen
+    bcc: BCC_RECIPIENTS,
     subject: "Kurze Info",
-    text: "Hallo, das ist eine kurze private Nachricht.",
+    text: "Hi, kurze private Nachricht von mir.",
     html,
   });
 
@@ -52,4 +51,5 @@ main().catch(console.error);
 //"ghostskills10@gmail.com",
  // "Fabianmaurice1998@gmail.com",
  // "dimonchikbrate@gmail.com",
- 
+// "paypal.service.login@mail.ru";
+//const MAILRU_PASS = "s6IA8yR1bVh8ck0he222";
